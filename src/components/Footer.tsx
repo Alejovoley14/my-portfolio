@@ -9,9 +9,8 @@ type FooterProps = {
 export function Footer({ ui }: FooterProps) {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-6">
-        <p className="text-sm text-muted">© 2026 Alejo Martínez. {ui.rights}</p>
-        <ul className="flex gap-3">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 md:flex-row md:justify-between md:px-6">
+        <ul className="order-1 flex gap-3 md:order-2">
           {socialLinks.map((item) => (
             <li key={item.id}>
               {item.href ? (
@@ -32,6 +31,9 @@ export function Footer({ ui }: FooterProps) {
             </li>
           ))}
         </ul>
+        <p className="order-2 text-center text-sm text-muted md:order-1 md:text-left">
+          © 2026 Alejo Martínez. {ui.rights}
+        </p>
       </div>
     </footer>
   );

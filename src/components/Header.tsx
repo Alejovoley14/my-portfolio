@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { useEffect, useState } from "react";
 import type { Locale } from "../types/profile.ts";
 import type { UiCopy } from "../content/ui.ts";
 
@@ -21,6 +21,8 @@ export function Header({
   onLocaleChange,
   onThemeChange,
 }: HeaderProps) {
+  const active = useActiveSection();
+
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-navy-bar">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-8 lg:px-6 lg:py-4">
@@ -57,24 +59,83 @@ export function Header({
           aria-label={ui.language}
           className="col-span-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1"
         >
-          <ul className="flex flex-wrap justify-start gap-x-4 gap-y-1 text-sm text-ink lg:justify-center lg:gap-x-5">
-            {ui.nav.map((item, index) => (
-              <Fragment key={item.href}>
-                {index === 3 && (
-                  <li aria-hidden="true" className="h-0 basis-full lg:hidden" />
-                )}
-                <li>
-                  <a href={item.href} className="inline-flex py-1 hover:text-blue-soft">
+          <ul className="flex flex-nowrap items-center justify-between gap-x-0.5 text-[length:clamp(10px,2.85vw,0.75rem)] text-ink sm:text-xs lg:justify-center lg:gap-x-2 lg:text-sm">
+            {ui.nav.map((item) => {
+              const isActive = active === item.href.slice(1);
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={
+                      isActive
+                        ? "inline-flex rounded-full bg-blue px-1 py-1 font-semibold whitespace-nowrap text-white sm:px-2 lg:px-2.5"
+                        : "inline-flex rounded-full px-1 py-1 font-semibold whitespace-nowrap hover:text-blue-soft sm:px-2 lg:px-2.5"
+                    }
+                  >
                     {item.label}
                   </a>
                 </li>
-              </Fragment>
-            ))}
+              );
+            })}
           </ul>
         </nav>
       </div>
     </header>
   );
+}
+
+const sectionIds = [
+  "inicio",
+  "experiencia",
+  "habilidades",
+  "educacion",
+  "trabajar",
+];
+
+function useActiveSection() {
+  const [active, setActive] = useState(sectionIds[0]);
+
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const update = () => {
+      const header = document.querySelector("header");
+      const headerHeight = header?.getBoundingClientRect().height ?? 0;
+      const scrollPadding = Number.parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop,
+      );
+      const line =
+        window.scrollY + Math.max(headerHeight, scrollPadding || 0) + 16;
+      let current = sections[0]?.id ?? sectionIds[0];
+
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top + window.scrollY;
+        if (top <= line) current = section.id;
+      }
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom && sections.length > 0) {
+        current = sections[sections.length - 1].id;
+      }
+
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return active;
 }
 
 function LocaleButton({

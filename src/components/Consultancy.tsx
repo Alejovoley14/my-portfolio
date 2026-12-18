@@ -20,26 +20,25 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
       <div className="mx-auto flex max-w-6xl flex-col items-stretch gap-8 px-4 md:flex-row md:items-center md:justify-between md:px-6">
         <div className="max-w-2xl">
           <SectionHeading index={ui.consultancyIndex} title={ui.consultancy} />
-          <div className="mt-6">
-            <p className="text-base leading-relaxed text-muted">
-              {ui.consultancyIntro}
-            </p>
-            <a
-              className="mt-8 inline-block rounded-full bg-blue px-5 py-3 text-sm font-bold text-white"
-              href={site}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {ui.consultancyCta}
-            </a>
-          </div>
+          <p className="mt-6 text-base leading-relaxed text-muted">
+            {ui.consultancyIntro}
+          </p>
+          <a
+            className="mt-8 hidden rounded-full bg-blue px-5 py-3 text-sm font-bold text-white md:inline-block"
+            href={site}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {ui.consultancyCta}
+          </a>
         </div>
-        <a
+        <div className="flex flex-col items-center gap-6 md:contents">
+          <a
             href={site}
             target="_blank"
             rel="noreferrer"
             aria-label={ui.consultancyLogoAlt}
-            className="mx-auto w-full max-w-56 shrink-0 sm:max-w-64 md:mx-0 md:w-80 md:max-w-80"
+            className="w-full max-w-56 shrink-0 sm:max-w-64 md:w-80 md:max-w-80"
           >
             <img
               src={logo}
@@ -49,6 +48,15 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
               className="h-auto w-full"
             />
           </a>
+          <a
+            className="rounded-full bg-blue px-5 py-3 text-sm font-bold text-white md:hidden"
+            href={site}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {ui.consultancyCta}
+          </a>
+        </div>
       </div>
     </section>
   );
