@@ -15,7 +15,7 @@ export function Hero({ profile, ui }: HeroProps) {
           <p className="text-xs font-extrabold tracking-[0.16em] text-blue-soft uppercase">
             {ui.heroEyebrow}
           </p>
-          <h1 className="mt-4 font-heading text-5xl font-extrabold tracking-tight text-white md:text-7xl">
+          <h1 className="mt-4 font-heading text-5xl font-extrabold tracking-tight text-heading md:text-7xl">
             {profile.name}
             <span className="text-teal">.</span>
           </h1>
@@ -40,7 +40,7 @@ export function Hero({ profile, ui }: HeroProps) {
           alt={ui.portraitAlt}
           width={768}
           height={768}
-          className="h-72 w-72 shrink-0 rounded-[14px] border border-line object-cover object-center shadow-[0_24px_70px_rgba(0,0,0,0.32)] md:h-80 md:w-80"
+          className="h-72 w-72 shrink-0 rounded-[14px] border border-line object-cover object-center shadow-[var(--shadow)] md:h-80 md:w-80"
         />
       </div>
     </section>

@@ -20,7 +20,7 @@ export function Education({ profile, title, index }: EducationProps) {
               key={`${item.institution}-${item.period}`}
               className="rounded-[14px] border border-line bg-surface p-6"
             >
-              <h3 className="font-heading text-2xl font-extrabold tracking-tight text-ink">
+              <h3 className="font-heading text-2xl font-extrabold tracking-tight text-heading">
                 {item.title}
               </h3>
               <p className="mt-3 text-sm text-muted">{item.institution}</p>

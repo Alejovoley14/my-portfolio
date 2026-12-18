@@ -20,7 +20,7 @@ export function Experience({ profile, title, index }: ExperienceProps) {
               key={`${item.company}-${item.period}`}
               className="rounded-[14px] border border-line bg-surface p-6 md:p-8"
             >
-              <h3 className="font-heading text-2xl font-extrabold tracking-tight text-ink">
+              <h3 className="font-heading text-2xl font-extrabold tracking-tight text-heading">
                 {item.role}
               </h3>
               <p className="mt-2 text-sm text-muted">

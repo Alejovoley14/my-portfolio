@@ -5,7 +5,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ index, title }: SectionHeadingProps) {
   return (
-    <h2 className="font-heading text-4xl font-extrabold tracking-tight text-ink md:text-5xl">
+    <h2 className="font-heading text-4xl font-extrabold tracking-tight text-heading md:text-5xl">
       <span className="mb-3 block text-xs font-extrabold tracking-[0.16em] text-blue-soft">
         {index}
       </span>

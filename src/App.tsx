@@ -10,8 +10,11 @@ import { profiles } from "./content/profile.ts";
 import { ui } from "./content/ui.ts";
 import type { Locale } from "./types/profile.ts";
 
+type Theme = "light" | "dark";
+
 function App() {
   const [locale, setLocale] = useState<Locale>("es");
+  const [theme, setTheme] = useState<Theme>("light");
   const profile = profiles[locale];
   const copy = ui[locale];
 
@@ -19,13 +22,19 @@ function App() {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
   return (
-    <div className="min-h-svh bg-navy font-sans text-ink">
+    <div data-theme={theme} className="min-h-svh bg-navy font-sans text-ink">
       <Header
         name={profile.name}
         locale={locale}
+        theme={theme}
         ui={copy}
         onLocaleChange={setLocale}
+        onThemeChange={setTheme}
       />
       <main>
         <Hero profile={profile} ui={copy} />
