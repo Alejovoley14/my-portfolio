@@ -26,11 +26,24 @@ export function Hero({ profile, ui }: HeroProps) {
           <dl className="mt-8 space-y-2 text-sm">
             <div>
               <dt className="inline text-muted">{ui.email}: </dt>
-              <dd className="inline text-ink">{profile.email}</dd>
+              <dd className="inline text-ink">
+                <a className="text-ink" href={`mailto:${profile.email}`}>
+                  {profile.email}
+                </a>
+              </dd>
             </div>
             <div>
               <dt className="inline text-muted">{ui.phone}: </dt>
-              <dd className="inline text-ink">{profile.phone}</dd>
+              <dd className="inline text-ink">
+                <a
+                  className="text-ink"
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {profile.phone}
+                </a>
+              </dd>
             </div>
           </dl>
         </div>
