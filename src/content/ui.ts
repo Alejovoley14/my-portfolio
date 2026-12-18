@@ -43,7 +43,7 @@ export const ui: Record<Locale, UiCopy> = {
     consultancyIndex: "04",
     consultancyIntro:
       "Avolem Solutions es mi consultora. Ahí combinamos diseño y desarrollo para resolver problemas concretos: sistemas, sitios y piezas de comunicación, con trato directo. En la página podés ver el trabajo y escribirnos.",
-    consultancyCta: "Ver Avolem",
+    consultancyCta: "Ir al sitio",
     consultancyLogoAlt: "Avolem Solutions",
     email: "Email",
     phone: "Teléfono",
@@ -71,7 +71,7 @@ export const ui: Record<Locale, UiCopy> = {
     consultancyIndex: "04",
     consultancyIntro:
       "Avolem Solutions is my consultancy. We combine design and development to solve concrete problems: systems, websites and communication pieces, with a direct working relationship. On the site you can see the work and get in touch.",
-    consultancyCta: "Visit Avolem",
+    consultancyCta: "Go to the site",
     consultancyLogoAlt: "Avolem Solutions",
     email: "Email",
     phone: "Phone",

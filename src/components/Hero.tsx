@@ -27,16 +27,16 @@ export function Hero({ profile, ui }: HeroProps) {
             <div>
               <dt className="inline text-muted">{ui.email}: </dt>
               <dd className="inline text-ink">
-                <a className="text-ink" href={`mailto:${profile.email}`}>
+                <a className="text-blue" href={`mailto:${profile.email}`}>
                   {profile.email}
                 </a>
               </dd>
             </div>
             <div>
               <dt className="inline text-muted">{ui.phone}: </dt>
-              <dd className="inline text-ink">
+              <dd className="inline text-blue">
                 <a
-                  className="text-ink"
+                  className="text-blue"
                   href={profile.whatsapp}
                   target="_blank"
                   rel="noreferrer"

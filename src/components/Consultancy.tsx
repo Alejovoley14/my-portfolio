@@ -17,10 +17,10 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
 
   return (
     <section id="trabajar" className="bg-surface py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading index={ui.consultancyIndex} title={ui.consultancy} />
-        <div className="mt-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-2xl">
+          <SectionHeading index={ui.consultancyIndex} title={ui.consultancy} />
+          <div className="mt-6">
             <p className="text-base leading-relaxed text-muted">
               {ui.consultancyIntro}
             </p>
@@ -33,7 +33,8 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
               {ui.consultancyCta}
             </a>
           </div>
-          <a
+        </div>
+        <a
             href={site}
             target="_blank"
             rel="noreferrer"
@@ -48,7 +49,6 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
               className="h-auto w-64 md:w-80"
             />
           </a>
-        </div>
       </div>
     </section>
   );
