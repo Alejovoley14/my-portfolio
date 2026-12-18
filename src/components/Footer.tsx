@@ -9,7 +9,7 @@ type FooterProps = {
 export function Footer({ ui }: FooterProps) {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-6">
         <p className="text-sm text-muted">© 2026 Alejo Martínez. {ui.rights}</p>
         <ul className="flex gap-3">
           {socialLinks.map((item) => (

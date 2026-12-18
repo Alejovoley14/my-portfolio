@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Locale } from "../types/profile.ts";
 import type { UiCopy } from "../content/ui.ts";
 
@@ -21,26 +22,15 @@ export function Header({
   onThemeChange,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-navy-bar/90">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+    <header className="sticky top-0 z-20 border-b border-line bg-navy-bar">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-8 lg:px-6 lg:py-4">
         <a
           href="#inicio"
-          className="font-heading text-lg font-extrabold tracking-tight text-heading"
+          className="truncate font-heading text-lg font-extrabold tracking-tight text-heading"
         >
           {name}
         </a>
-        <nav aria-label={ui.language}>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink">
-            {ui.nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="hover:text-blue-soft">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:col-start-3">
           <div className="flex gap-2" role="group" aria-label={ui.language}>
             <LocaleButton
               active={locale === "es"}
@@ -58,11 +48,30 @@ export function Header({
             aria-pressed={theme === "dark"}
             aria-label={theme === "light" ? ui.themeToDark : ui.themeToLight}
             onClick={() => onThemeChange(theme === "light" ? "dark" : "light")}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink md:h-10 md:w-10"
           >
             {theme === "light" ? <MoonIcon /> : <SunIcon />}
           </button>
         </div>
+        <nav
+          aria-label={ui.language}
+          className="col-span-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1"
+        >
+          <ul className="flex flex-wrap justify-start gap-x-4 gap-y-1 text-sm text-ink lg:justify-center lg:gap-x-5">
+            {ui.nav.map((item, index) => (
+              <Fragment key={item.href}>
+                {index === 3 && (
+                  <li aria-hidden="true" className="h-0 basis-full lg:hidden" />
+                )}
+                <li>
+                  <a href={item.href} className="inline-flex py-1 hover:text-blue-soft">
+                    {item.label}
+                  </a>
+                </li>
+              </Fragment>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
   );
@@ -84,8 +93,8 @@ function LocaleButton({
       onClick={onClick}
       className={
         active
-          ? "grid h-10 w-10 place-items-center rounded-full border border-ink bg-surface-alt text-xs font-bold text-heading"
-          : "grid h-10 w-10 place-items-center rounded-full border border-line text-xs font-bold text-muted"
+          ? "grid h-9 w-9 place-items-center rounded-full border border-ink bg-surface-alt text-xs font-bold text-heading md:h-10 md:w-10"
+          : "grid h-9 w-9 place-items-center rounded-full border border-line text-xs font-bold text-muted md:h-10 md:w-10"
       }
     >
       {label}

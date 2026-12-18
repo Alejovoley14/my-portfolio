@@ -12,7 +12,7 @@ export function Skills({ profile, title, index }: SkillsProps) {
 
   return (
     <section id="habilidades" className="bg-surface-alt py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading index={index} title={title} />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {profile.skills.map((group) => (

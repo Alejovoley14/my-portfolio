@@ -11,13 +11,13 @@ type HeroProps = {
 export function Hero({ profile, ui }: HeroProps) {
   const linkedin = socialLinks.find((item) => item.id === "linkedin");
   return (
-    <section id="inicio" className="pt-16 pb-6 md:pt-20 md:pb-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-2xl">
+    <section id="inicio" className="pt-10 pb-6 md:pt-20 md:pb-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 md:flex-row md:items-center md:justify-between md:gap-10 md:px-6">
+        <div className="min-w-0 max-w-2xl flex-1">
           <p className="text-xs font-extrabold tracking-[0.16em] text-blue-soft uppercase">
             {ui.heroEyebrow}
           </p>
-          <h1 className="mt-4 font-heading text-5xl font-extrabold tracking-tight text-heading md:text-7xl">
+          <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight text-heading sm:text-5xl md:text-7xl">
             {profile.name}
           </h1>
           <p className="mt-6 text-lg text-ink">{profile.headline}</p>
@@ -29,7 +29,7 @@ export function Hero({ profile, ui }: HeroProps) {
             <div>
               <dt className="inline text-muted">{ui.email}: </dt>
               <dd className="inline text-ink">
-                <a className="text-blue" href={`mailto:${profile.email}`}>
+                <a className="break-all text-blue" href={`mailto:${profile.email}`}>
                   {profile.email}
                 </a>
               </dd>
@@ -69,7 +69,7 @@ export function Hero({ profile, ui }: HeroProps) {
           alt={ui.portraitAlt}
           width={768}
           height={768}
-          className="h-80 w-80 shrink-0 rounded-[14px] border border-line object-cover object-center shadow-[var(--shadow)] md:h-[26rem] md:w-[26rem]"
+          className="aspect-square w-full max-w-72 shrink-0 rounded-[14px] border border-line object-cover object-center shadow-[var(--shadow)] sm:max-w-80 lg:h-[26rem] lg:w-[26rem] lg:max-w-none"
         />
       </div>
     </section>

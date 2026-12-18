@@ -12,19 +12,21 @@ export function Experience({ profile, title, index }: ExperienceProps) {
 
   return (
     <section id="experiencia" className="pt-6 pb-16 md:pt-8 md:pb-20">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading index={index} title={title} />
         <div className="mt-10 flex flex-col gap-5">
           {profile.experience.map((item) => (
             <article
               key={`${item.company}-${item.period}`}
-              className="rounded-[14px] border border-line bg-surface p-6 md:p-8"
+              className="rounded-[14px] border border-line bg-surface p-5 md:p-8"
             >
-              <h3 className="font-heading text-2xl font-extrabold tracking-tight text-heading">
+              <h3 className="font-heading text-xl font-extrabold tracking-tight text-balance text-heading md:text-2xl">
                 {item.role}
               </h3>
-              <p className="mt-2 text-sm text-muted">
-                <span className="text-blue">{item.company}</span> — {item.period}
+              <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm text-muted">
+                <span className="text-blue">{item.company}</span>
+                <span aria-hidden="true">—</span>
+                <span>{item.period}</span>
               </p>
               {item.points.length > 0 && (
                 <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">

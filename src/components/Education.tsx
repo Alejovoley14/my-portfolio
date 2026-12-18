@@ -12,7 +12,7 @@ export function Education({ profile, title, index }: EducationProps) {
 
   return (
     <section id="educacion" className="py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading index={index} title={title} />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {profile.education.map((item) => (
@@ -20,7 +20,7 @@ export function Education({ profile, title, index }: EducationProps) {
               key={`${item.institution}-${item.period}`}
               className="rounded-[14px] border border-line bg-surface p-6"
             >
-              <h3 className="font-heading text-2xl font-extrabold tracking-tight text-heading">
+              <h3 className="font-heading text-xl font-extrabold tracking-tight text-balance text-heading md:text-2xl">
                 {item.title}
               </h3>
               <p className="mt-3 text-sm text-muted">{item.institution}</p>

@@ -16,8 +16,8 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
   const logo = theme === "dark" ? logoOnDark : logoOnLight;
 
   return (
-    <section id="trabajar" className="bg-surface py-16 md:py-20">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 md:flex-row md:items-center md:justify-between">
+    <section id="trabajar" className="bg-surface py-12 md:py-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-stretch gap-8 px-4 md:flex-row md:items-center md:justify-between md:px-6">
         <div className="max-w-2xl">
           <SectionHeading index={ui.consultancyIndex} title={ui.consultancy} />
           <div className="mt-6">
@@ -39,14 +39,14 @@ export function Consultancy({ ui, theme }: ConsultancyProps) {
             target="_blank"
             rel="noreferrer"
             aria-label={ui.consultancyLogoAlt}
-            className="shrink-0"
+            className="mx-auto w-full max-w-56 shrink-0 sm:max-w-64 md:mx-0 md:w-80 md:max-w-80"
           >
             <img
               src={logo}
               alt={ui.consultancyLogoAlt}
               width={704}
               height={301}
-              className="h-auto w-64 md:w-80"
+              className="h-auto w-full"
             />
           </a>
       </div>
