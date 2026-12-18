@@ -20,6 +20,7 @@ export type UiCopy = {
   language: string;
   themeToDark: string;
   themeToLight: string;
+  rights: string;
 };
 
 export const ui: Record<Locale, UiCopy> = {
@@ -50,6 +51,7 @@ export const ui: Record<Locale, UiCopy> = {
     language: "Idioma",
     themeToDark: "Activar tema oscuro",
     themeToLight: "Activar tema claro",
+    rights: "Todos los derechos reservados.",
   },
   en: {
     nav: [
@@ -78,5 +80,6 @@ export const ui: Record<Locale, UiCopy> = {
     language: "Language",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",
+    rights: "All rights reserved.",
   },
 };

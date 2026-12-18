@@ -55,7 +55,7 @@ function App() {
         />
         <Consultancy ui={copy} theme={theme} />
       </main>
-      <Footer name={profile.name} />
+      <Footer ui={copy} />
     </div>
   );
 }
