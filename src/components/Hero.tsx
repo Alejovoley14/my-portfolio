@@ -1,4 +1,5 @@
 import portrait from "../assets/alejo-martinez.jpg";
+import { socialLinks } from "../content/social.ts";
 import type { Profile } from "../types/profile.ts";
 import type { UiCopy } from "../content/ui.ts";
 
@@ -8,6 +9,7 @@ type HeroProps = {
 };
 
 export function Hero({ profile, ui }: HeroProps) {
+  const linkedin = socialLinks.find((item) => item.id === "linkedin");
   return (
     <section id="inicio" className="pt-16 pb-6 md:pt-20 md:pb-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-center md:justify-between">
@@ -45,6 +47,21 @@ export function Hero({ profile, ui }: HeroProps) {
                 </a>
               </dd>
             </div>
+            {linkedin && (
+              <div>
+                <dt className="inline text-muted">{ui.linkedin}: </dt>
+                <dd className="inline">
+                  <a
+                    className="text-blue"
+                    href={linkedin.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {ui.linkedinName}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
         <img

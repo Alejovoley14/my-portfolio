@@ -24,7 +24,7 @@ export function Experience({ profile, title, index }: ExperienceProps) {
                 {item.role}
               </h3>
               <p className="mt-2 text-sm text-muted">
-                {item.company} — {item.period}
+                <span className="text-blue">{item.company}</span> — {item.period}
               </p>
               {item.points.length > 0 && (
                 <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">

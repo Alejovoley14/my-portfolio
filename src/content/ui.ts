@@ -17,6 +17,8 @@ export type UiCopy = {
   consultancyLogoAlt: string;
   email: string;
   phone: string;
+  linkedin: string;
+  linkedinName: string;
   language: string;
   themeToDark: string;
   themeToLight: string;
@@ -48,6 +50,8 @@ export const ui: Record<Locale, UiCopy> = {
     consultancyLogoAlt: "Avolem Solutions",
     email: "Email",
     phone: "Teléfono",
+    linkedin: "LinkedIn",
+    linkedinName: "Alejo Martínez",
     language: "Idioma",
     themeToDark: "Activar tema oscuro",
     themeToLight: "Activar tema claro",
@@ -77,6 +81,8 @@ export const ui: Record<Locale, UiCopy> = {
     consultancyLogoAlt: "Avolem Solutions",
     email: "Email",
     phone: "Phone",
+    linkedin: "LinkedIn",
+    linkedinName: "Alejo Martínez",
     language: "Language",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",

@@ -28,7 +28,7 @@ export function Skills({ profile, title, index }: SkillsProps) {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-line px-3 py-1 text-sm text-ink"
+                      className="rounded-full border border-line px-3 py-1 text-sm text-ink transition-colors duration-200 hover:border-blue hover:bg-blue hover:text-white active:border-blue active:bg-blue active:text-white"
                     >
                       {item}
                     </li>
