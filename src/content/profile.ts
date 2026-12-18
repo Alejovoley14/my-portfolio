@@ -4,7 +4,6 @@ const contact = {
   name: "Alejo Martinez",
   email: "a.martinezz.alejo@gmail.com",
   phone: "+54 11 31274624",
-  phoneHref: "tel:+541131274624",
   location: "Morón, Buenos Aires",
   headline:
     "Senior Software Developer | Full Stack, Backend & Mobile Development",

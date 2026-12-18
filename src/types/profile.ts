@@ -33,7 +33,6 @@ export type Profile = {
   summary: string;
   email: string;
   phone: string;
-  phoneHref: string;
   experience: ExperienceItem[];
   skills: SkillGroup[];
   education: EducationItem[];
