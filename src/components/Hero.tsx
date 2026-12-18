@@ -9,7 +9,7 @@ type HeroProps = {
 
 export function Hero({ profile, ui }: HeroProps) {
   return (
-    <section id="inicio" className="py-20 md:py-28">
+    <section id="inicio" className="pt-16 pb-6 md:pt-20 md:pb-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold tracking-[0.16em] text-blue-soft uppercase">
@@ -17,7 +17,6 @@ export function Hero({ profile, ui }: HeroProps) {
           </p>
           <h1 className="mt-4 font-heading text-5xl font-extrabold tracking-tight text-heading md:text-7xl">
             {profile.name}
-            <span className="text-teal">.</span>
           </h1>
           <p className="mt-6 text-lg text-ink">{profile.headline}</p>
           <p className="mt-4 text-base leading-relaxed text-muted">
@@ -40,7 +39,7 @@ export function Hero({ profile, ui }: HeroProps) {
           alt={ui.portraitAlt}
           width={768}
           height={768}
-          className="h-72 w-72 shrink-0 rounded-[14px] border border-line object-cover object-center shadow-[var(--shadow)] md:h-80 md:w-80"
+          className="h-80 w-80 shrink-0 rounded-[14px] border border-line object-cover object-center shadow-[var(--shadow)] md:h-[26rem] md:w-[26rem]"
         />
       </div>
     </section>

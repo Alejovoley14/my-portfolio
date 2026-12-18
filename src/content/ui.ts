@@ -10,8 +10,6 @@ export type UiCopy = {
   skillsIndex: string;
   education: string;
   educationIndex: string;
-  contact: string;
-  contactIndex: string;
   email: string;
   phone: string;
   language: string;
@@ -26,7 +24,6 @@ export const ui: Record<Locale, UiCopy> = {
       { href: "#experiencia", label: "Experiencia" },
       { href: "#habilidades", label: "Habilidades" },
       { href: "#educacion", label: "Educación" },
-      { href: "#contacto", label: "Contacto" },
     ],
     heroEyebrow: "Senior Software Developer",
     portraitAlt: "Retrato de Alejo Martinez",
@@ -36,8 +33,6 @@ export const ui: Record<Locale, UiCopy> = {
     skillsIndex: "02",
     education: "Educación",
     educationIndex: "03",
-    contact: "Contacto",
-    contactIndex: "04",
     email: "Email",
     phone: "Teléfono",
     language: "Idioma",
@@ -50,7 +45,6 @@ export const ui: Record<Locale, UiCopy> = {
       { href: "#experiencia", label: "Experience" },
       { href: "#habilidades", label: "Skills" },
       { href: "#educacion", label: "Education" },
-      { href: "#contacto", label: "Contact" },
     ],
     heroEyebrow: "Senior Software Developer",
     portraitAlt: "Portrait of Alejo Martinez",
@@ -60,8 +54,6 @@ export const ui: Record<Locale, UiCopy> = {
     skillsIndex: "02",
     education: "Education",
     educationIndex: "03",
-    contact: "Contact",
-    contactIndex: "04",
     email: "Email",
     phone: "Phone",
     language: "Language",

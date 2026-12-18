@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Contact } from "./components/Contact.tsx";
 import { Education } from "./components/Education.tsx";
 import { Experience } from "./components/Experience.tsx";
 import { Footer } from "./components/Footer.tsx";
@@ -53,7 +52,6 @@ function App() {
           title={copy.education}
           index={copy.educationIndex}
         />
-        <Contact profile={profile} ui={copy} />
       </main>
       <Footer name={profile.name} />
     </div>

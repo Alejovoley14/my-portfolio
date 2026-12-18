@@ -11,7 +11,7 @@ export function Experience({ profile, title, index }: ExperienceProps) {
   if (profile.experience.length === 0) return null;
 
   return (
-    <section id="experiencia" className="py-16 md:py-20">
+    <section id="experiencia" className="pt-6 pb-16 md:pt-8 md:pb-20">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading index={index} title={title} />
         <div className="mt-10 flex flex-col gap-5">
