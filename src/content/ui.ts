@@ -3,6 +3,7 @@ import type { Locale } from "../types/profile.ts";
 export type UiCopy = {
   nav: { href: string; label: string }[];
   heroEyebrow: string;
+  portraitAlt: string;
   experience: string;
   experienceIndex: string;
   skills: string;
@@ -26,6 +27,7 @@ export const ui: Record<Locale, UiCopy> = {
       { href: "#contacto", label: "Contacto" },
     ],
     heroEyebrow: "Senior Software Developer",
+    portraitAlt: "Retrato de Alejo Martinez",
     experience: "Experiencia",
     experienceIndex: "01",
     skills: "Habilidades",
@@ -47,6 +49,7 @@ export const ui: Record<Locale, UiCopy> = {
       { href: "#contacto", label: "Contact" },
     ],
     heroEyebrow: "Senior Software Developer",
+    portraitAlt: "Portrait of Alejo Martinez",
     experience: "Experience",
     experienceIndex: "01",
     skills: "Skills",
