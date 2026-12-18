@@ -49,6 +49,21 @@
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
+}
+
+header a {
+  transition: color 180ms ease;
 }
