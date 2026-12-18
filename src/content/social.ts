@@ -7,7 +7,15 @@ export type SocialLink = {
 };
 
 export const socialLinks: SocialLink[] = [
-  { id: "x", label: "X", href: "" },
-  { id: "instagram", label: "Instagram", href: "" },
-  { id: "linkedin", label: "LinkedIn", href: "" },
+  { id: "x", label: "X", href: "https://x.com/AlejoVoley_" },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/alejovoley_/",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/alejo-martinez-451379184/",
+  },
 ];
