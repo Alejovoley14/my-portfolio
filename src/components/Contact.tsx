@@ -1,5 +1,6 @@
 import type { Profile } from "../types/profile.ts";
 import type { UiCopy } from "../content/ui.ts";
+import { SectionHeading } from "./SectionHeading.tsx";
 
 type ContactProps = {
   profile: Profile;
@@ -8,21 +9,25 @@ type ContactProps = {
 
 export function Contact({ profile, ui }: ContactProps) {
   return (
-    <section id="contacto" className="border-b border-zinc-800 py-12">
-      <h2 className="text-xl font-medium text-zinc-100">{ui.contact}</h2>
-      <ul className="mt-6 space-y-2 text-sm text-zinc-300">
-        <li>
-          <a className="underline" href={`mailto:${profile.email}`}>
-            {ui.email}: {profile.email}
+    <section id="contacto" className="bg-surface py-16 md:py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading index={ui.contactIndex} title={ui.contact} />
+        <p className="mt-4 text-muted">{profile.location}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            className="rounded-full bg-blue px-5 py-3 text-sm font-bold text-white"
+            href={`mailto:${profile.email}`}
+          >
+            {profile.email}
           </a>
-        </li>
-        <li>
-          <a className="underline" href={profile.phoneHref}>
-            {ui.phone}: {profile.phone}
+          <a
+            className="rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white"
+            href={profile.phoneHref}
+          >
+            {profile.phone}
           </a>
-        </li>
-        <li>{profile.location}</li>
-      </ul>
+        </div>
+      </div>
     </section>
   );
 }

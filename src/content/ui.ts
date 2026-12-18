@@ -2,10 +2,15 @@ import type { Locale } from "../types/profile.ts";
 
 export type UiCopy = {
   nav: { href: string; label: string }[];
+  heroEyebrow: string;
   experience: string;
+  experienceIndex: string;
   skills: string;
+  skillsIndex: string;
   education: string;
+  educationIndex: string;
   contact: string;
+  contactIndex: string;
   email: string;
   phone: string;
   language: string;
@@ -20,10 +25,15 @@ export const ui: Record<Locale, UiCopy> = {
       { href: "#educacion", label: "Educación" },
       { href: "#contacto", label: "Contacto" },
     ],
+    heroEyebrow: "Senior Software Developer",
     experience: "Experiencia",
+    experienceIndex: "01",
     skills: "Habilidades",
+    skillsIndex: "02",
     education: "Educación",
+    educationIndex: "03",
     contact: "Contacto",
+    contactIndex: "04",
     email: "Email",
     phone: "Teléfono",
     language: "Idioma",
@@ -36,10 +46,15 @@ export const ui: Record<Locale, UiCopy> = {
       { href: "#educacion", label: "Education" },
       { href: "#contacto", label: "Contact" },
     ],
+    heroEyebrow: "Senior Software Developer",
     experience: "Experience",
+    experienceIndex: "01",
     skills: "Skills",
+    skillsIndex: "02",
     education: "Education",
+    educationIndex: "03",
     contact: "Contact",
+    contactIndex: "04",
     email: "Email",
     phone: "Phone",
     language: "Language",

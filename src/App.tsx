@@ -20,21 +20,33 @@ function App() {
   }, [locale]);
 
   return (
-    <div className="min-h-svh bg-zinc-950 text-zinc-300">
+    <div className="min-h-svh bg-navy font-sans text-ink">
       <Header
         name={profile.name}
         locale={locale}
         ui={copy}
         onLocaleChange={setLocale}
       />
-      <main className="mx-auto max-w-3xl px-6">
+      <main>
         <Hero profile={profile} ui={copy} />
-        <Experience profile={profile} title={copy.experience} />
-        <Skills profile={profile} title={copy.skills} />
-        <Education profile={profile} title={copy.education} />
+        <Experience
+          profile={profile}
+          title={copy.experience}
+          index={copy.experienceIndex}
+        />
+        <Skills
+          profile={profile}
+          title={copy.skills}
+          index={copy.skillsIndex}
+        />
+        <Education
+          profile={profile}
+          title={copy.education}
+          index={copy.educationIndex}
+        />
         <Contact profile={profile} ui={copy} />
-        <Footer name={profile.name} />
       </main>
+      <Footer name={profile.name} />
     </div>
   );
 }

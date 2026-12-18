@@ -1,10 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Outfit", system-ui, sans-serif;
+  --color-navy: #0b1323;
+  --color-navy-bar: #071021;
+  --color-surface: #111c2f;
+  --color-surface-alt: #152238;
+  --color-line: #263650;
+  --color-ink: #f8fafc;
+  --color-muted: #a8b4c6;
+  --color-blue: #3b82f6;
+  --color-blue-soft: #60a5fa;
+  --color-teal: #35d6d0;
+}
+
 html {
   color-scheme: dark;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
 }

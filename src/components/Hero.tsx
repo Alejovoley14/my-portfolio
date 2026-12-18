@@ -8,21 +8,35 @@ type HeroProps = {
 
 export function Hero({ profile, ui }: HeroProps) {
   return (
-    <section id="inicio" className="border-b border-zinc-800 py-12">
-      <p className="text-sm text-zinc-400">{profile.location}</p>
-      <h1 className="mt-2 text-3xl font-medium tracking-tight text-zinc-100">
-        {profile.name}
-      </h1>
-      <p className="mt-2 text-zinc-300">{profile.headline}</p>
-      <p className="mt-6 text-zinc-300">{profile.summary}</p>
-      <p className="mt-6 flex flex-wrap gap-4 text-sm">
-        <a className="text-zinc-100 underline" href={`mailto:${profile.email}`}>
-          {ui.email}: {profile.email}
-        </a>
-        <a className="text-zinc-100 underline" href={profile.phoneHref}>
-          {ui.phone}: {profile.phone}
-        </a>
-      </p>
+    <section id="inicio" className="py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <p className="text-xs font-extrabold tracking-[0.16em] text-blue-soft uppercase">
+          {ui.heroEyebrow}
+        </p>
+        <h1 className="mt-4 max-w-4xl font-heading text-5xl font-extrabold tracking-tight text-white md:text-7xl">
+          {profile.name}
+          <span className="text-teal">.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg text-ink">{profile.headline}</p>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+          {profile.summary}
+        </p>
+        <p className="mt-3 text-sm text-muted">{profile.location}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            className="rounded-full bg-blue px-5 py-3 text-sm font-bold text-white"
+            href={`mailto:${profile.email}`}
+          >
+            {ui.email}
+          </a>
+          <a
+            className="rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white"
+            href={profile.phoneHref}
+          >
+            {ui.phone}
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
